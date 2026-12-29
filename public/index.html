@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>UniMed — Unified University Healthcare Platform (Bangladesh)</title>
+  <link rel="icon" type="image/svg+xml" href="/unimed-logo.svg" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <meta name="theme-color" content="#0d9488" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="UniMed" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="Unified digital healthcare portal for 170+ public and private universities in Bangladesh — live doctor duty status, pharmacy stock, online appointments, first aid, and emergency directory." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Original UniMed Clinical ECG Heartbeat Intro (Tap Anywhere to Enter) -->
+  <div id="brandIntroSplash" class="intro-splash intro-dark" role="dialog" aria-label="UniMed Welcome Intro">
+    <!-- Subtle Clinical Dot Grid Backdrop -->
+    <div class="intro-grid-bg" aria-hidden="true"></div>
+
+    <!-- Center Stage -->
+    <div class="intro-stage" id="introStage">
+      <!-- Live Sweeping ECG Heartbeat Waveform -->
+      <svg class="intro-ecg-svg" viewBox="0 0 640 120" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="ecgStrokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.15" />
+            <stop offset="45%" stop-color="#2dd4bf" stop-opacity="1" />
+            <stop offset="75%" stop-color="#fb7185" stop-opacity="1" />
+            <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.2" />
+          </linearGradient>
+        </defs>
+        <path class="intro-ecg-base" d="M0 64 H190 L215 64 L232 42 L248 82 L272 16 L296 104 L318 50 L335 64 H445 L462 56 L478 64 H640" />
+        <path class="intro-ecg-wave" d="M0 64 H190 L215 64 L232 42 L248 82 L272 16 L296 104 L318 50 L335 64 H445 L462 56 L478 64 H640" stroke="url(#ecgStrokeGrad)" />
+      </svg>
+
+      <!-- Glowing Glassmorphic Emblem + Wordmark Lockup -->
+      <div class="intro-emblem-wrap">
+        <div class="intro-halo" aria-hidden="true"></div>
+        <img src="/icons/icon-192.png" alt="UniMed Logo" class="intro-app-icon" width="84" height="84" />
+      </div>
+
+      <div class="intro-wordmark-row" aria-label="UniMed">
+        <span class="wm-uni">Uni</span><span class="wm-med">Med</span>
+      </div>
+
+      <p class="intro-tagline" id="introTagline">170+ BANGLADESH UNIVERSITIES · LIVE DIGITAL HEALTHCARE</p>
+
+      <div class="intro-status-pill" id="introUrlPill">
+        <span class="intro-live-dot" aria-hidden="true"></span>
+        <span>unimed-hazel.vercel.app · 24/7 Campus Care</span>
+      </div>
+
+      <!-- Single-Touch Anywhere to Enter Prompt -->
+      <div class="intro-enter-hint" id="introEnterHint">
+        Tap or click anywhere to enter UniMed →
+      </div>
+    </div>
+
+    <!-- Clean Original Mini Controls -->
+    <div class="intro-controls-bar" id="introControlsBar" role="toolbar" aria-label="Intro controls">
+      <button type="button" class="ic-btn ic-replay" id="icReplayBtn">↻ Replay</button>
+      <button type="button" class="ic-btn" id="icThemeToggleBtn">Light</button>
+      <button type="button" class="ic-btn" id="icLangToggleBtn">বাংলা</button>
+      <button type="button" class="ic-btn active" id="icEnterBtn">Enter App →</button>
+    </div>
+  </div>
+
+  <!-- Sticky Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-brand-row">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <img src="/unimed-logo.svg" alt="UniMed Logo" width="42" height="42" />
+          </div>
+          <div>
+            <h1>UniMed</h1>
+            <p>Unified University Healthcare Network · Bangladesh</p>
+          </div>
+
+          <!-- Logged-in University Co-Brand Crest (shown after login) -->
+          <div class="header-uni-cobrand hidden" id="headerUniCobrand" title="Your Verified University">
+            <span class="cobrand-divider" aria-hidden="true"></span>
+            <div class="uni-crest-sm" id="headerUniLogoSlot" aria-hidden="true"></div>
+            <div class="cobrand-text">
+              <strong id="headerUniCodeLabel">DU</strong>
+              <span id="headerUniPortalLabel">Campus Portal</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-quick-icons">
+          <!-- Mobile University Picker Toggle -->
+          <button type="button" class="btn btn-icon-ghost mobile-only-btn" id="toggleUniPickerBtn" aria-expanded="false" aria-label="Switch University">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <span id="mobileUniShortCode">DU</span>
+          </button>
+
+          <!-- Mobile Top-Right Theme Toggle -->
+          <button type="button" class="theme-toggle-btn mobile-only-btn" data-theme-toggle aria-label="Switch between Dark and Light mode" title="Toggle Dark / Light theme">
+            <span class="theme-toggle-icon" aria-hidden="true"></span>
+            <span class="theme-toggle-label">Light</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="topbar-controls" id="topbarControls">
+        <div class="uni-picker-group" id="uniPickerGroup">
+          <div class="uni-search-wrap">
+            <svg class="uni-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="search" id="universityFilterInput" class="uni-filter-input" placeholder="Search 160+ BD universities (DU, BUET, NSU, EWU...)" aria-label="Filter universities" />
+          </div>
+          <label class="uni-picker-label" for="universitySelect">
+            <select id="universitySelect" aria-label="Select University"></select>
+          </label>
+        </div>
+
+        <div class="topbar-action-row">
+          <button type="button" class="btn btn-install-app hidden" id="headerInstallAppBtn" title="Install UniMed App on your device">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Install App
+          </button>
+
+          <button type="button" class="btn btn-danger-outline" id="jumpEmergencyBtn">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Emergency 999
+          </button>
+
+          <div class="auth-header-controls" id="authHeaderControls">
+            <button type="button" class="btn btn-header-login" id="headerLoginBtn">
+              Login
+            </button>
+            <div class="header-user-wrap hidden" id="headerUserWrap">
+              <span class="header-user-pill" id="headerUserBadge">Verified</span>
+              <button type="button" class="btn btn-header-logout" id="headerLogoutBtn">
+                Logout
+              </button>
+            </div>
+          </div>
+
+          <!-- Desktop Top-Right Dark / Light Theme Toggle -->
+          <button type="button" class="theme-toggle-btn desktop-only-btn" id="themeToggleBtn" data-theme-toggle aria-label="Switch between Dark and Light mode" title="Toggle Dark / Light theme">
+            <span class="theme-toggle-icon" aria-hidden="true"></span>
+            <span class="theme-toggle-label">Light</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Network KPIs -->
+    <section class="kpi-grid" aria-label="Network overview">
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Connected Universities</span>
+          <span class="kpi-icon kpi-icon-primary" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </span>
+        </div>
+        <strong class="kpi-value" id="kpiUniversities">—</strong>
+        <span class="kpi-sub">Public &amp; Private Portals</span>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Doctors &amp; Staff On Duty</span>
+          <span class="kpi-icon kpi-icon-success" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+          </span>
+        </div>
+        <strong class="kpi-value" id="kpiOnDuty">—</strong>
+        <span class="kpi-sub">Live across network</span>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Medicines Tracked</span>
+          <span class="kpi-icon kpi-icon-accent" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+          </span>
+        </div>
+        <strong class="kpi-value" id="kpiMedicines">—</strong>
+        <span class="kpi-sub">Real-time pharmacy stock</span>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Total Appointments</span>
+          <span class="kpi-icon kpi-icon-warning" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </span>
+        </div>
+        <strong class="kpi-value" id="kpiAppointments">—</strong>
+        <span class="kpi-sub">Online queue &amp; bookings</span>
+      </article>
+    </section>
+
+    <!-- Selected University Medical Center Banner -->
+    <section class="center-banner" id="centerBanner">
+      <div class="center-banner-left">
+        <div class="banner-uni-logo hidden" id="bannerUniLogo" aria-hidden="true"></div>
+        <div class="center-banner-main">
+          <div class="badges-row" id="uniBadges"></div>
+          <h2 id="centerName">Loading University Medical Center...</h2>
+          <p class="center-uni-name" id="uniNameMeta"></p>
+        </div>
+      </div>
+      <div class="center-banner-meta">
+        <div><span>Hours:</span> <strong id="uniHours">—</strong></div>
+        <div><span>Hotline:</span> <a id="uniHotlineLink" class="meta-link" href="#"><strong id="uniHotline">—</strong></a></div>
+        <div><span>Email:</span> <a id="uniEmailLink" class="meta-link" href="#"><strong id="uniEmail">—</strong></a></div>
+      </div>
+    </section>
+
+    <!-- Quick Communication & Action Strip -->
+    <section class="quick-actions-strip" aria-label="Quick actions">
+      <button type="button" class="quick-action-chip" data-quick-tab="appointments">
+        <span class="qa-icon">📅</span>
+        <span>Book Appointment</span>
+      </button>
+      <button type="button" class="quick-action-chip" data-quick-tab="medicines">
+        <span class="qa-icon">💊</span>
+        <span>Check Medicine</span>
+      </button>
+      <button type="button" class="quick-action-chip" data-quick-tab="general">
+        <span class="qa-icon">🩹</span>
+        <span>First Aid &amp; Alerts</span>
+      </button>
+      <button type="button" class="quick-action-chip quick-action-ai" id="openAssistantChipBtn">
+        <span class="qa-icon">💬</span>
+        <span>Ask UniMed Assistant (BN/EN)</span>
+      </button>
+      <a class="quick-action-chip quick-action-call" id="quickCallCampusLink" href="tel:999">
+        <span class="qa-icon">📞</span>
+        <span>Call Medical Center</span>
+      </a>
+    </section>
+
+    <!-- Navigation Tabs (Desktop & Tablet) -->
+    <nav class="tabs" role="tablist" aria-label="UniMed Modules">
+      <button class="tab active" data-tab="doctors" role="tab" aria-selected="true">Doctors &amp; Staff</button>
+      <button class="tab" data-tab="general" role="tab" aria-selected="false" id="generalTabBtn">General Health &amp; First Aid</button>
+      <button class="tab" data-tab="appointments" role="tab" aria-selected="false" id="appointmentsTabBtn">Appointments</button>
+      <button class="tab" data-tab="services" role="tab" aria-selected="false" id="servicesTabBtn">Services &amp; Fees</button>
+      <button class="tab" data-tab="emergency" role="tab" aria-selected="false">Emergency Directory</button>
+      <button class="tab" data-tab="admin" role="tab" aria-selected="false" id="adminTabBtn">Admin Dashboard</button>
+      <button class="tab" data-tab="register" role="tab" aria-selected="false">+ Register University</button>
+    </nav>
+
+    <!-- Tab: General Health & First Aid (Protected by University + Email OTP Gate) -->
+    <section id="tab-general" class="tab-panel">
+      <div id="generalAuthGate" class="gate-wrap">
+        <article class="panel-card gate-card locked-prompt-card">
+          <span class="pill pill-info">Members Only · Quick Email Verification</span>
+          <h3>Login to Access General Health, First Aid &amp; Seasonal Alerts</h3>
+          <p class="muted">
+            Sign in once with your University, Name, Student/Employee ID, and a 6-digit verification code
+            sent from <strong>xrainbow47@gmail.com</strong>.
+          </p>
+          <div style="margin-top: 18px;">
+            <button type="button" class="btn btn-primary" id="openLoginFromGateBtn">
+              Open Login Portal
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <div id="generalContentWrap" class="hidden">
+        <div class="verified-bar">
+          <div>
+            <span class="pill pill-success">Verified Campus Member</span>
+            <h3 id="verifiedWelcome" style="margin: 6px 0 2px;">Welcome</h3>
+            <p class="muted" id="verifiedIdentityMeta"></p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="generalSignOutBtn">
+            Switch User / Lock Page
+          </button>
+        </div>
+
+        <section class="seasonal-section">
+          <div class="panel-toolbar">
+            <div>
+              <div class="badges-row" style="margin-bottom: 6px;">
+                <span class="pill pill-warning" id="autoSeasonBadge">Current Season Alert</span>
+              </div>
+              <h3 id="seasonalHeadline">Seasonal Disease Awareness &amp; Alerts</h3>
+              <p class="muted" id="seasonalSubtext"></p>
+            </div>
+            <div class="season-pills" id="seasonSwitchers">
+              <button type="button" class="btn btn-secondary btn-sm" data-season="winter">Winter (Nov–Feb)</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-season="summer">Summer (Mar–May)</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-season="monsoon">Monsoon (Jun–Oct)</button>
+            </div>
+          </div>
+          <div class="card-grid" id="seasonalAlertsGrid"></div>
+        </section>
+
+        <hr class="divider" />
+
+        <section class="first-aid-section">
+          <div class="panel-toolbar">
+            <div>
+              <h3>First Aid &amp; Emergency Self-Care (প্রাথমিক চিকিৎসা)</h3>
+              <p class="muted">Essential step-by-step immediate care instructions and what to avoid.</p>
+            </div>
+            <div class="filters">
+              <input type="search" id="firstAidSearch" placeholder="Search burns, bleeding, ORS, choking..." />
+            </div>
+          </div>
+          <div class="card-grid" id="firstAidGrid"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Tab: Doctors & Staff -->
+    <section id="tab-doctors" class="tab-panel active">
+      <div class="panel-toolbar">
+        <div>
+          <h3>Doctor &amp; Medical Staff Availability</h3>
+          <p class="muted">Check who is currently on duty, their specialization, room, and shift schedule.</p>
+        </div>
+        <div class="filters">
+          <input type="search" id="doctorSearch" placeholder="Search doctor, role, or specialty..." />
+          <select id="doctorStatusFilter" aria-label="Filter by duty status">
+            <option value="ALL">All Statuses</option>
+            <option value="On Duty">On Duty</option>
+            <option value="In Consultation">In Consultation</option>
+            <option value="Off Duty">Off Duty</option>
+          </select>
+        </div>
+      </div>
+      <div class="card-grid" id="doctorsGrid"></div>
+    </section>
+
+    <!-- Tab: Check Medicine (Accessible via Quick Action / Mobile Nav; Own-University Login Required) -->
+    <section id="tab-medicines" class="tab-panel">
+      <div id="medicinesAuthGate" class="gate-wrap">
+        <article class="panel-card gate-card locked-prompt-card">
+          <span class="pill pill-info">Campus Privacy · Own University Only</span>
+          <h3 id="medicinesGateTitle">Login to Check Your University Pharmacy</h3>
+          <p class="muted" id="medicinesGateDesc">
+            Campus pharmacy stock is private to each university. Please login with your university account to view medicine availability for your own campus.
+          </p>
+          <div class="slip-actions" style="justify-content: center; margin-top: 18px;">
+            <button type="button" class="btn btn-primary" id="openLoginFromMedGateBtn">Login to My University</button>
+            <button type="button" class="btn btn-secondary hidden" id="switchToOwnUniMedBtn">Switch to My University</button>
+          </div>
+        </article>
+      </div>
+
+      <div id="medicinesContentWrap" class="hidden">
+        <div class="panel-toolbar">
+          <div>
+            <span class="pill pill-success" id="medOwnUniBadge" style="margin-bottom: 6px;">Own University Pharmacy</span>
+            <h3>Check Medicine &amp; Campus Pharmacy Availability</h3>
+            <p class="muted">Real-time medicine stock exclusively for your university medical center.</p>
+          </div>
+          <div class="filters">
+            <input type="search" id="medicineSearch" placeholder="Search medicine or generic name..." />
+            <select id="medicineStatusFilter" aria-label="Filter by stock status">
+              <option value="ALL">All Stock Levels</option>
+              <option value="In Stock">In Stock</option>
+              <option value="Low Stock">Low Stock</option>
+              <option value="Out of Stock">Out of Stock</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table responsive-table">
+            <thead>
+              <tr>
+                <th>Medicine</th>
+                <th>Generic Name</th>
+                <th>Category</th>
+                <th>Available Stock</th>
+                <th>Fee (BDT)</th>
+                <th>Status</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="medicinesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab: Appointments (Own-University Login Required for Booking) -->
+    <section id="tab-appointments" class="tab-panel">
+      <div id="appointmentsAuthGate" class="gate-wrap">
+        <article class="panel-card gate-card locked-prompt-card">
+          <span class="pill pill-info">Campus Member Verification Required</span>
+          <h3 id="appointmentsGateTitle">Login to Book an Appointment at Your University</h3>
+          <p class="muted" id="appointmentsGateDesc">
+            Students, teachers, officers, and staff must login to their own university account to book an appointment at their university medical center.
+          </p>
+          <div class="slip-actions" style="justify-content: center; margin-top: 18px;">
+            <button type="button" class="btn btn-primary" id="openLoginFromApptGateBtn">Login to My University</button>
+            <button type="button" class="btn btn-secondary hidden" id="switchToOwnUniApptBtn">Switch to My University</button>
+          </div>
+        </article>
+      </div>
+
+      <div id="appointmentsContentWrap" class="two-col hidden">
+        <article class="panel-card">
+          <span class="pill pill-success" id="apptOwnUniBadge" style="margin-bottom: 8px;">Your University Medical Center</span>
+          <h3>Book Online Appointment</h3>
+          <p class="muted">Booking exclusively at your own university medical center.</p>
+          <form id="bookAppointmentForm" class="stack-form">
+            <div class="form-row">
+              <label>
+                Full Name
+                <input type="text" name="patient_name" id="apptPatientName" required placeholder="e.g., Nafisa Rahman" />
+              </label>
+              <label>
+                University ID
+                <input type="text" name="university_member_id" id="apptMemberId" required placeholder="e.g., DU-2022-1045" />
+              </label>
+            </div>
+            <div class="form-row">
+              <label>
+                User Role
+                <select name="user_type" id="apptUserType" required>
+                  <option value="Student">Student</option>
+                  <option value="Faculty">Teacher / Faculty</option>
+                  <option value="Officer">University Officer</option>
+                  <option value="Staff">Employee / Staff</option>
+                </select>
+              </label>
+              <label>
+                Phone Number
+                <input type="tel" name="phone" required placeholder="e.g., 01711-000000" />
+              </label>
+            </div>
+            <label>
+              Select Doctor / Specialist
+              <select name="staff_id" id="appointmentDoctorSelect" required></select>
+            </label>
+            <div class="form-row">
+              <label>
+                Preferred Date
+                <input type="date" name="appointment_date" id="appointmentDateInput" required />
+              </label>
+              <label>
+                Time Slot
+                <select name="time_slot" required>
+                  <option value="09:30 AM">09:30 AM</option>
+                  <option value="10:30 AM">10:30 AM</option>
+                  <option value="11:30 AM">11:30 AM</option>
+                  <option value="02:30 PM">02:30 PM</option>
+                  <option value="03:30 PM">03:30 PM</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Reason / Symptoms
+              <textarea name="reason" rows="3" required placeholder="Briefly describe your symptoms or consultation purpose..."></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary">Confirm Appointment Request</button>
+          </form>
+          <div id="bookingConfirmation" class="notice-box hidden"></div>
+        </article>
+
+        <article class="panel-card">
+          <h3>Track Appointment Status</h3>
+          <p class="muted">Enter your Appointment Token (e.g., <code>UM-DU-1001</code>) or University ID.</p>
+          <form id="lookupAppointmentForm" class="inline-form">
+            <input type="text" id="lookupQuery" placeholder="Token or University ID..." required />
+            <button type="submit" class="btn btn-secondary">Check Status</button>
+          </form>
+          <div id="lookupResults" class="lookup-results"></div>
+
+          <hr class="divider" />
+          <h4>Recent Appointments at Your Center</h4>
+          <div id="recentAppointmentsList" class="mini-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tab: Services & Fees (Login Required) -->
+    <section id="tab-services" class="tab-panel">
+      <div id="servicesAuthGate" class="gate-wrap">
+        <article class="panel-card gate-card locked-prompt-card">
+          <span class="pill pill-info">Members Only · Login Required</span>
+          <h3>Login to View Medical Services &amp; Fee Schedule</h3>
+          <p class="muted">
+            Sign in with your university account to check available OPD, diagnostic, dental, and veterinary service charges.
+          </p>
+          <div style="margin-top: 18px;">
+            <button type="button" class="btn btn-primary" id="openLoginFromServicesGateBtn">Open Login Portal</button>
+          </div>
+        </article>
+      </div>
+
+      <div id="servicesContentWrap" class="hidden">
+        <div class="panel-toolbar">
+          <div>
+            <h3>Medical Services &amp; Fee Schedule</h3>
+            <p class="muted">Transparent service charges for students and university staff, including veterinary care where offered.</p>
+          </div>
+          <div class="filters">
+            <select id="serviceTypeFilter" aria-label="Filter service type">
+              <option value="ALL">All Services</option>
+              <option value="MEDICAL">Medical Services Only</option>
+              <option value="VETERINARY">Veterinary Services Only</option>
+            </select>
+          </div>
+        </div>
+        <div class="card-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Tab: Emergency Directory -->
+    <section id="tab-emergency" class="tab-panel">
+      <div class="emergency-hero">
+        <div>
+          <span class="pill pill-danger">24/7 National Emergency</span>
+          <h3>Need Immediate Medical Assistance?</h3>
+          <p>Call Bangladesh National Emergency Service <strong>999</strong>, Shastho Batayon <strong>16263</strong>, or use the campus ambulance and university hotlines below.</p>
+        </div>
+        <a href="tel:999" class="emergency-number" aria-label="Call 999">999</a>
+      </div>
+
+      <h3 class="section-subhead">Selected University Campus &amp; Nearby Hospitals</h3>
+      <div class="card-grid" id="emergencyGrid"></div>
+
+      <hr class="divider" />
+
+      <h3 class="section-subhead">National Emergency &amp; Health Helplines (Bangladesh)</h3>
+      <div class="card-grid" id="nationalHotlinesGrid"></div>
+
+      <hr class="divider" />
+
+      <div class="panel-toolbar">
+        <div>
+          <h3>All Bangladesh Universities Medical Hotlines Directory</h3>
+          <p class="muted">Quickly search and call emergency medical hotlines of public &amp; private universities nationwide.</p>
+        </div>
+        <div class="filters">
+          <input type="search" id="allUniHotlinesSearch" placeholder="Search university or city (DU, BUET, SUST, NSU, Dhaka...)" />
+        </div>
+      </div>
+      <div class="card-grid" id="allUniHotlinesGrid"></div>
+    </section>
+
+    <!-- Tab: Admin Dashboard (Medical Center Chief Login Protected) -->
+    <section id="tab-admin" class="tab-panel">
+      <div id="adminAuthGate" class="gate-wrap">
+        <article class="panel-card gate-card">
+          <span class="pill pill-warning">Medical Center Chief / Head Portal</span>
+          <h3 style="margin: 8px 0 4px;">Medical Center Admin Login</h3>
+          <p class="muted">
+            Only the Chief Medical Officer or authorized Head of a university medical center can login here to update doctors, schedules, pharmacy stock, services, hotlines, and center details for their own university.
+          </p>
+          <form id="adminDashboardLoginForm" class="stack-form">
+            <label>
+              Select Your University
+              <input type="search" id="adminUniSearch" placeholder="Filter university (e.g., DU, BUET, NSU, EWU...)" />
+              <select id="adminUniSelect" name="university_id" required></select>
+            </label>
+            <div class="form-row">
+              <label>
+                Chief / Admin Full Name
+                <input type="text" name="chief_name" required placeholder="e.g., Dr. Mahfuzur Rahman" />
+              </label>
+              <label>
+                Official Medical Center Email
+                <input type="email" name="email" required placeholder="e.g., medical@du.ac.bd" />
+              </label>
+            </div>
+            <label>
+              Medical Center Chief Passcode
+              <input type="password" name="passcode" required placeholder="Enter official chief passcode" />
+              <small class="field-hint">Local testing passcode: <code>UNIMED-CHIEF-2026</code></small>
+            </label>
+            <button type="submit" class="btn btn-primary">Login to Admin Dashboard</button>
+          </form>
+        </article>
+      </div>
+
+      <div id="adminContentWrap" class="hidden">
+        <div class="verified-bar">
+          <div>
+            <span class="pill pill-warning">Medical Center Chief Control Panel</span>
+            <h3 id="adminChiefWelcome" style="margin: 6px 0 2px;">Chief Dashboard</h3>
+            <p class="muted" id="adminChiefMeta"></p>
+          </div>
+          <div class="admin-actions">
+            <span class="pill pill-info" id="adminScopeLabel">Managing: —</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="adminLogoutBtn">Admin Logout</button>
+          </div>
+        </div>
+
+        <div class="admin-grid">
+          <article class="panel-card">
+            <h4>1. Update University Medical Center Info</h4>
+            <form id="adminUpdateUniForm" class="stack-form compact">
+              <label>
+                Medical Center Name
+                <input type="text" name="medical_center_name" id="adminUniCenterName" required />
+              </label>
+              <label>
+                Operating Hours
+                <input type="text" name="hours" id="adminUniHours" required />
+              </label>
+              <div class="form-row">
+                <label>
+                  Emergency Hotline
+                  <input type="text" name="hotline" id="adminUniHotline" required />
+                </label>
+                <label>
+                  Official Email
+                  <input type="email" name="email" id="adminUniEmail" required />
+                </label>
+              </div>
+              <label class="checkbox-inline">
+                <input type="checkbox" name="has_veterinary" id="adminUniVet" />
+                Includes Campus Veterinary Services
+              </label>
+              <button type="submit" class="btn btn-primary btn-sm">Save Center Information</button>
+            </form>
+          </article>
+
+          <article class="panel-card">
+            <h4>2. Manage Appointments</h4>
+            <div id="adminAppointments" class="admin-list"></div>
+          </article>
+
+          <article class="panel-card">
+            <h4>3. Doctor &amp; Staff Duty Status</h4>
+            <div id="adminStaffList" class="admin-list"></div>
+            <hr class="divider" />
+            <h5>Add New Doctor / Staff</h5>
+            <form id="adminAddStaffForm" class="stack-form compact">
+              <div class="form-row">
+                <input type="text" name="name" required placeholder="Full Name (e.g., Dr. Karim)" />
+                <input type="text" name="role" required placeholder="Role / Designation" />
+              </div>
+              <div class="form-row">
+                <input type="text" name="specialization" required placeholder="Specialization" />
+                <input type="text" name="room" required placeholder="Room / Desk" />
+              </div>
+              <input type="text" name="schedule" required placeholder="Duty Schedule (e.g., Sun-Thu, 9 AM - 3 PM)" />
+              <button type="submit" class="btn btn-primary btn-sm">Add Staff Member</button>
+            </form>
+          </article>
+
+          <article class="panel-card">
+            <h4>4. Pharmacy Medicine Inventory Control</h4>
+            <div id="adminMedicinesList" class="admin-list"></div>
+            <hr class="divider" />
+            <h5>Add New Medicine</h5>
+            <form id="adminAddMedicineForm" class="stack-form compact">
+              <div class="form-row">
+                <input type="text" name="name" required placeholder="Medicine Name" />
+                <input type="text" name="generic_name" required placeholder="Generic Name" />
+              </div>
+              <div class="form-row">
+                <input type="text" name="category" required placeholder="Category" />
+                <input type="text" name="unit" required placeholder="Unit (e.g., Tablets)" />
+              </div>
+              <div class="form-row">
+                <input type="number" name="quantity" min="0" required placeholder="Initial Qty" />
+                <input type="number" name="fee_bdt" min="0" step="1" value="0" placeholder="Fee (BDT)" />
+              </div>
+              <input type="text" name="notes" placeholder="Notes (e.g., Free for students)" />
+              <button type="submit" class="btn btn-primary btn-sm">Add Medicine</button>
+            </form>
+          </article>
+
+          <article class="panel-card">
+            <h4>5. Medical &amp; Veterinary Services</h4>
+            <div id="adminServicesList" class="admin-list"></div>
+            <hr class="divider" />
+            <h5>Add New Service</h5>
+            <form id="adminAddServiceForm" class="stack-form compact">
+              <input type="text" name="name" required placeholder="Service Name (e.g., X-Ray Screening)" />
+              <div class="form-row">
+                <input type="text" name="category" required placeholder="Category (e.g., Diagnostics)" />
+                <label class="checkbox-inline">
+                  <input type="checkbox" name="is_veterinary" />
+                  Veterinary Service
+                </label>
+              </div>
+              <div class="form-row">
+                <input type="number" name="fee_student_bdt" min="0" value="0" placeholder="Student Fee (BDT)" />
+                <input type="number" name="fee_staff_bdt" min="0" value="0" placeholder="Staff Fee (BDT)" />
+              </div>
+              <textarea name="description" rows="2" required placeholder="Service description..."></textarea>
+              <button type="submit" class="btn btn-primary btn-sm">Publish Service</button>
+            </form>
+          </article>
+
+          <article class="panel-card">
+            <h4>6. Campus Emergency &amp; Ambulance Hotlines</h4>
+            <div id="adminEmergenciesList" class="admin-list"></div>
+            <hr class="divider" />
+            <h5>Add Emergency Hotline / Ambulance</h5>
+            <form id="adminAddEmergencyForm" class="stack-form compact">
+              <div class="form-row">
+                <input type="text" name="name" required placeholder="Name (e.g., Campus Ambulance 2)" />
+                <select name="kind" required>
+                  <option value="Ambulance">Ambulance</option>
+                  <option value="Campus Emergency">Campus Emergency</option>
+                  <option value="Hospital">Referral Hospital</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <input type="text" name="phone" required placeholder="Hotline Number" />
+                <input type="text" name="distance" required placeholder="Distance (e.g., On Campus / 1.2 km)" />
+              </div>
+              <div class="form-row">
+                <input type="text" name="address" required placeholder="Location / Address" />
+                <input type="text" name="availability" required placeholder="Availability (e.g., 24/7 Active)" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Add Emergency Contact</button>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab: Register University -->
+    <section id="tab-register" class="tab-panel">
+      <article class="panel-card narrow-card">
+        <h3>Integrate a University Medical Center</h3>
+        <p class="muted">Onboard a public or private Bangladeshi university onto the centralized UniMed network.</p>
+        <form id="registerUniversityForm" class="stack-form">
+          <div class="form-row">
+            <label>
+              University Name
+              <input type="text" name="name" required placeholder="e.g., Jahangirnagar University" />
+            </label>
+            <label>
+              Short Code
+              <input type="text" name="code" required maxlength="10" placeholder="e.g., JU" />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              Institution Type
+              <select name="type" required>
+                <option value="Public">Public University</option>
+                <option value="Private">Private University</option>
+              </select>
+            </label>
+            <label>
+              City / District
+              <input type="text" name="city" required placeholder="e.g., Savar, Dhaka" />
+            </label>
+          </div>
+          <label>
+            Medical Center Name
+            <input type="text" name="medical_center_name" required placeholder="e.g., JU Medical Centre" />
+          </label>
+          <div class="form-row">
+            <label>
+              Emergency Hotline
+              <input type="text" name="hotline" required placeholder="e.g., +880-2-7791045" />
+            </label>
+            <label>
+              Official Email
+              <input type="email" name="email" required placeholder="e.g., medical@juniv.edu" />
+            </label>
+          </div>
+          <label>
+            Operating Hours
+            <input type="text" name="hours" value="8:30 AM - 8:00 PM (24/7 Emergency)" />
+          </label>
+          <label class="checkbox-inline">
+            <input type="checkbox" name="has_veterinary" />
+            This university also provides campus veterinary medical services
+          </label>
+          <button type="submit" class="btn btn-primary">Register Medical Center Portal</button>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <!-- Clean Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>UniMed Bangladesh</strong>
+        <p class="muted">Unified Digital Healthcare Platform for Public &amp; Private Universities.</p>
+      </div>
+      <div class="footer-links">
+        <a href="tel:999" class="footer-emergency">National Emergency: 999</a>
+        <button type="button" class="link-btn" id="replayBrandIntroBtn">Brand Intro</button>
+        <button type="button" class="link-btn" data-quick-tab="register">Register University</button>
+        <button type="button" class="link-btn" data-quick-tab="admin">Admin Portal</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <button type="button" class="mnav-item active" data-tab="doctors">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+      <span>Doctors</span>
+    </button>
+    <button type="button" class="mnav-item" data-tab="medicines">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+      <span>Pharmacy</span>
+    </button>
+    <button type="button" class="mnav-item" data-tab="appointments">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <span>Book</span>
+    </button>
+    <button type="button" class="mnav-item" data-tab="general">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      <span>First Aid</span>
+    </button>
+    <button type="button" class="mnav-item" data-tab="emergency">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>999</span>
+    </button>
+  </nav>
+
+  <!-- Floating Interactive UniMed Assistant -->
+  <button type="button" class="assistant-fab" id="assistantFab" aria-label="Open UniMed Health Assistant" aria-expanded="false">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      <path d="M12 7v6M9 10h6"/>
+    </svg>
+    <span class="assistant-fab-label">Ask UniMed</span>
+  </button>
+
+  <aside class="assistant-drawer hidden" id="assistantDrawer" role="dialog" aria-label="UniMed Smart Assistant">
+    <div class="assistant-header">
+      <div class="assistant-title-wrap">
+        <div class="assistant-avatar" aria-hidden="true">
+          <img src="/unimed-logo.svg" alt="" width="32" height="32" />
+        </div>
+        <div>
+          <h4>UniMed Smart Assistant</h4>
+          <p id="assistantUniContext">Live campus helper · English &amp; বাংলা</p>
+        </div>
+      </div>
+      <button type="button" class="modal-close assistant-close" id="closeAssistantBtn" aria-label="Close assistant">&times;</button>
+    </div>
+
+    <div class="assistant-messages" id="assistantMessages"></div>
+
+    <div class="assistant-quick-chips" id="assistantQuickChips">
+      <button type="button" data-prompt="Who is on duty right now?">Doctors On Duty</button>
+      <button type="button" data-prompt="Show available medicines">Medicine Stock</button>
+      <button type="button" data-prompt="How do I book an appointment?">Book Slot</button>
+      <button type="button" data-prompt="Emergency ambulance and hotline">Emergency</button>
+      <button type="button" data-prompt="Service fees">Fees</button>
+    </div>
+
+    <form class="assistant-input-row" id="assistantForm">
+      <input type="text" id="assistantInput" placeholder="Ask about doctors, Napa, token UM-..., or 999..." autocomplete="off" required />
+      <button type="submit" class="btn btn-primary btn-sm">Send</button>
+    </form>
+  </aside>
+
+  <!-- Unified Dual-Mode Login Portal Modal -->
+  <div id="loginPortalModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <span class="pill pill-info">UniMed Login Portal</span>
+          <h3 id="loginModalTitle" style="margin: 6px 0 2px;">Choose Your Login Type</h3>
+          <p class="muted" id="loginModalSubtitle">General campus members (Email OTP) or Medical Center Chief (Admin)</p>
+        </div>
+        <button type="button" class="modal-close" id="closeLoginModalBtn" aria-label="Close login portal">&times;</button>
+      </div>
+
+      <!-- Dual Login Mode Switcher -->
+      <div class="login-mode-tabs" role="tablist">
+        <button type="button" class="login-mode-tab active" data-login-mode="user">General User Login</button>
+        <button type="button" class="login-mode-tab" data-login-mode="admin">Medical Center Chief</button>
+      </div>
+
+      <div id="modalUserLoginPane">
+        <form id="otpRequestForm" class="stack-form">
+          <div>
+            <span class="field-label">Select Your Role</span>
+            <div class="role-pills" id="gateRolePills">
+              <button type="button" class="role-pill active" data-role="Student">Student</button>
+              <button type="button" class="role-pill" data-role="Teacher / Faculty">Teacher</button>
+              <button type="button" class="role-pill" data-role="Officer">Officer</button>
+              <button type="button" class="role-pill" data-role="Staff / Employee">Staff</button>
+            </div>
+            <input type="hidden" name="role" id="gateRoleSelect" value="Student" />
+          </div>
+
+          <label>
+            University Name (All Bangladesh Public &amp; Private)
+            <input type="search" id="gateUniversitySearch" placeholder="Type to filter universities (e.g., CUET, Daffodil, Rajshahi)..." />
+            <select id="gateUniversitySelect" required></select>
+          </label>
+
+          <label id="gateCustomUniversityWrap" class="hidden">
+            Enter Your University Name
+            <input type="text" id="gateCustomUniversityInput" placeholder="e.g., Rajshahi University" />
+          </label>
+
+          <div class="form-row">
+            <label>
+              Full Name
+              <input type="text" name="full_name" required placeholder="e.g., Rafiqul Islam" />
+            </label>
+            <label>
+              <span id="gateIdLabel">Real Student ID</span>
+              <input type="text" name="member_id" id="gateIdInput" required minlength="6" maxlength="22" placeholder="e.g., 2021-1-60-042 or 1905042" />
+              <small class="field-hint" id="gateIdHint">Enter your real university ID (min 6 chars, at least 4 digits).</small>
+            </label>
+          </div>
+
+          <label>
+            Email Address (Receive 6-Digit Code from xrainbow47@gmail.com)
+            <input type="email" name="email" required placeholder="e.g., yourname@gmail.com" />
+          </label>
+
+          <button type="submit" class="btn btn-primary" id="requestOtpBtn">
+            Send Verification Code
+          </button>
+        </form>
+
+        <form id="otpVerifyForm" class="stack-form hidden">
+          <div class="notice-box" id="otpSentInfo"></div>
+          <label>
+            Enter 6-Digit Verification Code
+            <input type="text" id="otpCodeInput" class="otp-input" inputmode="numeric" maxlength="6" required placeholder="000000" />
+          </label>
+          <div class="form-row">
+            <button type="submit" class="btn btn-primary">Verify &amp; Login</button>
+            <button type="button" class="btn btn-secondary" id="otpBackBtn">Edit / Resend</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="modalAdminLoginPane" class="hidden">
+        <form id="modalAdminLoginForm" class="stack-form">
+          <label>
+            Select Your University
+            <input type="search" id="modalAdminUniSearch" placeholder="Filter university (e.g., DU, BUET, NSU...)" />
+            <select id="modalAdminUniSelect" name="university_id" required></select>
+          </label>
+          <div class="form-row">
+            <label>
+              Chief / Admin Full Name
+              <input type="text" name="chief_name" required placeholder="e.g., Dr. Mahfuzur Rahman" />
+            </label>
+            <label>
+              Official Medical Email
+              <input type="email" name="email" required placeholder="e.g., medical@du.ac.bd" />
+            </label>
+          </div>
+          <label>
+            Medical Center Chief Passcode
+            <input type="password" name="passcode" required placeholder="Enter chief passcode" />
+            <small class="field-hint">Local testing passcode: <code>UNIMED-CHIEF-2026</code></small>
+          </label>
+          <button type="submit" class="btn btn-primary">Login as Medical Center Chief</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offline Connection Indicator Banner -->
+  <div id="offlineBanner" class="offline-banner hidden" role="status">
+    <span>Offline Mode — Showing cached campus info. Emergency calls (999 / 16263) still work.</span>
+  </div>
+
+  <!-- Top-Right Corner Compact PWA Install Popup -->
+  <div id="pwaInstallBanner" class="pwa-install-popup hidden" role="region" aria-label="Install UniMed App">
+    <img src="/icons/icon-192.png" alt="UniMed App Icon" width="36" height="36" />
+    <div class="pwa-popup-text">
+      <strong>Install UniMed App</strong>
+      <span id="pwaInstallSubtext">Quick access on phone &amp; PC</span>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" id="pwaBannerInstallBtn">Install</button>
+    <button type="button" class="pwa-popup-close" id="pwaBannerDismissBtn" aria-label="Close install popup">&times;</button>
+  </div>
+
+  <!-- iOS Safari Add to Home Screen Guide Modal -->
+  <div id="iosInstallModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="iosInstallTitle">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-top">
+        <div>
+          <span class="pill pill-info">iPhone / iPad App Install</span>
+          <h3 id="iosInstallTitle" style="margin: 6px 0 2px;">Install UniMed on iOS</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeIosModalBtn" aria-label="Close">&times;</button>
+      </div>
+      <ol class="guide-list" style="margin-top: 12px; font-size: 0.92rem;">
+        <li>Open <strong>UniMed</strong> in <strong>Safari</strong> on your iPhone or iPad.</li>
+        <li>Tap the <strong>Share</strong> icon (square with upward arrow) at the bottom of the screen.</li>
+        <li>Scroll down and tap <strong>"Add to Home Screen"</strong>.</li>
+        <li>Tap <strong>"Add"</strong> in the top-right corner — UniMed will appear as a native app icon!</li>
+      </ol>
+      <div style="margin-top: 16px;">
+        <button type="button" class="btn btn-primary" style="width: 100%;" id="iosModalOkBtn">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

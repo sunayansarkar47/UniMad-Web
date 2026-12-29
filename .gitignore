@@ -1,0 +1,4 @@
+.env
+unimed.db
+__pycache__/
+*.pyc

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 624" width="1640" height="624">
+  
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#0e3b47"/>
+      <stop offset="55%" stop-color="#091e2e"/>
+      <stop offset="100%" stop-color="#050b16"/>
+    </radialGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1640" height="624" fill="url(#bgGrad)"/>
+  <circle cx="820" cy="312" r="245" fill="none" stroke="#2dd4bf" stroke-opacity="0.18" stroke-width="2"/>
+  <path d="M-20 120 Q 180 20 340 140 T 620 60" fill="none" stroke="#2dd4bf" stroke-opacity="0.14" stroke-width="2"/>
+  <path d="M1660 510 Q 1460 610 1300 490 T 1020 570" fill="none" stroke="#38bdf8" stroke-opacity="0.14" stroke-width="2"/>
+  <g transform="translate(756, 98)">
+  <path d="M32 42C32 37.58 35.58 34 40 34H47C51.42 34 55 37.58 55 42V70C55 76.2 58.6 80 64 80C69.4 80 73 76.2 73 70V42C73 37.58 76.58 34 81 34H88C92.42 34 96 37.58 96 42V70.5C96 89.2 81.8 102 64 102C46.2 102 32 89.2 32 70.5V42Z" fill="#ffffff"/>
+  <rect x="60" y="18" width="8" height="24" rx="4" fill="#2dd4bf"/>
+  <rect x="52" y="26" width="24" height="8" rx="4" fill="#2dd4bf"/>
+  <circle cx="98" cy="26" r="7.5" fill="#fb7185"/>
+</g>
+  <text x="820" y="318" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="-2">
+    <tspan fill="#ffffff">Uni</tspan><tspan fill="#2dd4bf">Med</tspan>
+  </text>
+  <text x="820" y="378" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="25" font-weight="600" letter-spacing="6" fill="#cbd5e1">
+    UNIFIED · HEALTHCARE · EVERY CAMPUS
+  </text>
+  <rect x="595" y="420" width="450" height="52" rx="26" fill="#0f172a" fill-opacity="0.72" stroke="#2dd4bf" stroke-opacity="0.35" stroke-width="1.5"/>
+  <circle cx="634" cy="446" r="6" fill="#fb7185"/>
+  <text x="832" y="454" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="21" font-weight="600" fill="#e2e8f0">unimed-hazel.vercel.app  ·  170+ BD Universities</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 960" width="1920" height="960">
+  
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#0e3b47"/>
+      <stop offset="55%" stop-color="#091e2e"/>
+      <stop offset="100%" stop-color="#050b16"/>
+    </radialGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="960" fill="url(#bgGrad)"/>
+  <circle cx="1420" cy="480" r="320" fill="#2dd4bf" fill-opacity="0.06" stroke="#2dd4bf" stroke-opacity="0.24" stroke-width="2.5"/>
+  <g transform="translate(1228, 288) scale(3.0)">
+  <path d="M32 42C32 37.58 35.58 34 40 34H47C51.42 34 55 37.58 55 42V70C55 76.2 58.6 80 64 80C69.4 80 73 76.2 73 70V42C73 37.58 76.58 34 81 34H88C92.42 34 96 37.58 96 42V70.5C96 89.2 81.8 102 64 102C46.2 102 32 89.2 32 70.5V42Z" fill="#ffffff"/>
+  <rect x="60" y="18" width="8" height="24" rx="4" fill="#2dd4bf"/>
+  <rect x="52" y="26" width="24" height="8" rx="4" fill="#2dd4bf"/>
+  <circle cx="98" cy="26" r="7.5" fill="#fb7185"/>
+</g>
+  <rect x="130" y="190" width="360" height="48" rx="24" fill="#0d9488" fill-opacity="0.2" stroke="#2dd4bf" stroke-opacity="0.45"/>
+  <text x="310" y="222" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#5eead4">170+ UNIVERSITIES CONNECTED</text>
+  <text x="130" y="365" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="126" font-weight="800" letter-spacing="-3">
+    <tspan fill="#ffffff">Uni</tspan><tspan fill="#2dd4bf">Med</tspan>
+  </text>
+  <text x="130" y="445" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="38" font-weight="600" fill="#e2e8f0">Unified Digital Healthcare Platform</text>
+  <text x="130" y="502" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="28" fill="#94a3b8">Live doctor duty status, private campus pharmacy stock,</text>
+  <text x="130" y="544" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="28" fill="#94a3b8">online appointments, First Aid &amp; 999 emergency directory.</text>
+  <rect x="130" y="610" width="380" height="68" rx="34" fill="#2dd4bf"/>
+  <text x="320" y="654" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" fill="#042f2e">unimed-hazel.vercel.app</text>
+</svg>

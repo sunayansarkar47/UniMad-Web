@@ -1,0 +1,70 @@
+{
+  "name": "UniMed — University Healthcare Network (Bangladesh)",
+  "short_name": "UniMed",
+  "description": "Unified digital healthcare app for 170+ Bangladeshi public and private universities — live doctor duty status, private campus pharmacy stock, online appointments, First Aid & 999 emergency directory.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#070d19",
+  "theme_color": "#0d9488",
+  "lang": "en",
+  "categories": ["medical", "health", "education", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/unimed-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Emergency 999 & Hotlines",
+      "short_name": "Emergency 999",
+      "description": "Instant campus ambulance & Bangladesh 999 emergency contacts",
+      "url": "/?tab=emergency&source=shortcut",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Book Appointment",
+      "short_name": "Book Slot",
+      "description": "Book an online appointment at your university medical center",
+      "url": "/?tab=appointments&source=shortcut",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Check Medicine",
+      "short_name": "Pharmacy",
+      "description": "Check medicine stock at your university pharmacy",
+      "url": "/?tab=medicines&source=shortcut",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "First Aid & Seasonal Alerts",
+      "short_name": "First Aid",
+      "description": "Immediate first aid guides and seasonal disease alerts",
+      "url": "/?tab=general&source=shortcut",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

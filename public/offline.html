@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>UniMed — Offline Emergency Mode</title>
+  <meta name="theme-color" content="#0d9488" />
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(circle at 50% 20%, #0e3844 0%, #070d19 72%);
+      color: #f8fafc;
+      text-align: center;
+    }
+    .card {
+      max-width: 440px;
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid #22314d;
+      border-radius: 18px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    }
+    img { width: 68px; height: 68px; border-radius: 16px; margin-bottom: 12px; }
+    h1 { margin: 0 0 8px; font-size: 1.4rem; }
+    p { margin: 0 0 18px; color: #94a3b8; font-size: 0.94rem; line-height: 1.5; }
+    .actions { display: grid; gap: 10px; }
+    a, button {
+      display: block;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 11px;
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-999 { background: #dc2626; color: #ffffff; }
+    .btn-16263 { background: #0d9488; color: #042f2e; }
+    .btn-retry { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="/icons/icon-192.png" alt="UniMed App" />
+    <h1>You Are Currently Offline</h1>
+    <p>No internet connection detected. You can still dial Bangladesh emergency medical numbers directly below.</p>
+    <div class="actions">
+      <a class="btn-999" href="tel:999">Call National Emergency: 999</a>
+      <a class="btn-16263" href="tel:16263">Call Shastho Batayon (24/7 Doctor): 16263</a>
+      <button class="btn-retry" onclick="window.location.reload()">Try Reconnecting</button>
+    </div>
+  </div>
+</body>
+</html>

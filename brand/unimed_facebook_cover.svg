@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="624" viewBox="0 0 1640 624">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b3b3c"/>
+      <stop offset="52%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#0e4f68"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1640" height="624" fill="url(#bg)"/>
+
+  <!-- Subtle decorative network circles -->
+  <circle cx="1380" cy="140" r="240" fill="#ffffff" fill-opacity="0.05"/>
+  <circle cx="1460" cy="490" r="180" fill="#34d399" fill-opacity="0.08"/>
+  <circle cx="180" cy="540" r="160" fill="#38bdf8" fill-opacity="0.07"/>
+
+  <!-- Left shield emblem -->
+  <g transform="translate(120, 145)">
+    <rect x="0" y="0" width="136" height="136" rx="30" fill="#ffffff" fill-opacity="0.14" stroke="#5eead4" stroke-opacity="0.55" stroke-width="2.5"/>
+    <rect x="55" y="28" width="26" height="80" rx="7" fill="#ffffff"/>
+    <rect x="28" y="55" width="80" height="26" rx="7" fill="#ffffff"/>
+  </g>
+
+  <!-- Main typography -->
+  <text x="295" y="205" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="3.5" fill="#99f6e4">BANGLADESH UNIVERSITY HEALTHCARE NETWORK</text>
+  <text x="292" y="288" font-family="Segoe UI, Arial, sans-serif" font-size="82" font-weight="800" fill="#ffffff">UniMed Bangladesh</text>
+  <text x="295" y="346" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="500" fill="#e2f8f5">Unified Digital Healthcare Platform for 162+ Public &amp; Private Universities</text>
+
+  <!-- Accent divider -->
+  <rect x="295" y="378" width="420" height="5" rx="3" fill="url(#accent)"/>
+
+  <!-- Feature pills -->
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#ffffff">
+    <rect x="295" y="422" width="220" height="58" rx="29" fill="#ffffff" fill-opacity="0.14" stroke="#99f6e4" stroke-opacity="0.45"/>
+    <text x="405" y="459" text-anchor="middle">Live Doctors</text>
+
+    <rect x="535" y="422" width="240" height="58" rx="29" fill="#ffffff" fill-opacity="0.14" stroke="#99f6e4" stroke-opacity="0.45"/>
+    <text x="655" y="459" text-anchor="middle">Medicine Stock</text>
+
+    <rect x="795" y="422" width="290" height="58" rx="29" fill="#ffffff" fill-opacity="0.14" stroke="#99f6e4" stroke-opacity="0.45"/>
+    <text x="940" y="459" text-anchor="middle">Online Appointments</text>
+
+    <rect x="1105" y="422" width="275" height="58" rx="29" fill="#ffffff" fill-opacity="0.14" stroke="#99f6e4" stroke-opacity="0.45"/>
+    <text x="1242" y="459" text-anchor="middle">24/7 Emergency</text>
+  </g>
+
+  <!-- Footer URL -->
+  <text x="295" y="542" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="600" fill="#ccfbf1">unimed-hazel.vercel.app  •  xrainbow47@gmail.com</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#0e3b47"/>
+      <stop offset="55%" stop-color="#091e2e"/>
+      <stop offset="100%" stop-color="#050b16"/>
+    </radialGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="24" y="24" width="976" height="976" rx="220" fill="url(#bgGrad)"/>
+  <rect x="36" y="36" width="952" height="952" rx="210" fill="none" stroke="#2dd4bf" stroke-opacity="0.34" stroke-width="10"/>
+  <g transform="translate(160, 160) scale(5.5)">
+  <path d="M32 42C32 37.58 35.58 34 40 34H47C51.42 34 55 37.58 55 42V70C55 76.2 58.6 80 64 80C69.4 80 73 76.2 73 70V42C73 37.58 76.58 34 81 34H88C92.42 34 96 37.58 96 42V70.5C96 89.2 81.8 102 64 102C46.2 102 32 89.2 32 70.5V42Z" fill="#ffffff"/>
+  <rect x="60" y="18" width="8" height="24" rx="4" fill="#2dd4bf"/>
+  <rect x="52" y="26" width="24" height="8" rx="4" fill="#2dd4bf"/>
+  <circle cx="98" cy="26" r="7.5" fill="#fb7185"/>
+</g>
+</svg>

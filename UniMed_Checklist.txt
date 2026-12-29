@@ -1,0 +1,71 @@
+========================================================================
+UniMed — Project Progress & Auto-Updating Checklist
+========================================================================
+Project: UniMed – Unified Digital Healthcare Platform for Universities in Bangladesh
+Primary Workspace: c:\Users\Elitebook\Documents\UniMed
+Backup Folder:     D:\Lab AR\UniMed
+Last Updated:      2026-12-23 14:29 (+06:00)
+
+------------------------------------------------------------------------
+COMPLETED TASKS ([x])
+------------------------------------------------------------------------
+[x] (2026-12-14) Polished and expanded the Expected Impact section for the UniMed proposal
+[x] (2026-12-14) Polished and structured the full UniMed Project Proposal (UniMed_Project_Proposal.md)
+[x] (2026-12-14) Built UniMed web prototype backend & frontend (server.py, public/index.html, public/styles.css, public/app.js)
+[x] (2026-12-14) Created SQLite database (unimed.db) seeded with DU, BUET, BAU, NSU, and BRACU
+[x] (2026-12-14) Implemented Doctors & Staff availability tracking, search, and status filters
+[x] (2026-12-14) Implemented Campus Pharmacy Medicine Stock tracking (In Stock / Low Stock / Out of Stock)
+[x] (2026-12-14) Implemented Online Appointment Booking, token generation (UM-CODE-XXXX), and status lookup
+[x] (2026-12-14) Implemented Medical Services & Fee directory including Veterinary Services (BAU)
+[x] (2026-12-14) Implemented Emergency Hospital & Ambulance Directory + National Emergency 999 banner
+[x] (2026-12-14) Implemented University Medical Admin Dashboard (appointments, duty status, stock, services)
+[x] (2026-12-14) Implemented Register University onboarding portal (+ Register University)
+[x] (2026-12-15) Refactored backend for Vercel serverless hosting (unimed_core.py, api/index.py, vercel.json, public/)
+[x] (2026-12-15) Added General Health & First Aid page with auto-detected Bangladesh seasonal disease alerts (health_content.py)
+[x] (2026-12-15) Added Role/ID/University/Email OTP verification gate protecting General Health & First Aid
+[x] (2026-12-15) Configured live Gmail SMTP OTP delivery from xrainbow47@gmail.com (.env, .env.example, .gitignore) and verified SMTP login
+[x] (2026-12-15) Started UniMed local server live at http://127.0.0.1:8080
+[x] (2026-12-15) Saved all original project files and proposal to D:\Lab AR\UniMed
+[x] (2026-12-15) Set up auto-updating checklist workflow (UniMed_Checklist.txt, sync_checklist.py, GEMINI.md)
+
+[x] (2026-12-15) Saved UniMed_Checklist.txt directly in D:\Lab AR and configured auto-sync
+
+[x] (2026-12-15) Added 1-click top-bar Login/Logout portal modal with role pills and pre-selected university
+
+[x] (2026-12-15) Added 162 Bangladesh public & private universities with live search and strict real Student/Employee ID validation
+
+[x] (2026-12-17) Created 11-part Final System Architecture & Implementation Plan (UniMed_System_Architecture_and_Implementation_Plan.md)
+
+[x] (2026-12-17) Deployed UniMed live to Vercel production (https://unimed-hazel.vercel.app) and started localhost
+
+[x] (2026-12-17) Added Supabase PostgreSQL schema (supabase_schema.sql) and zero-dependency PostgREST persistence layer (supabase_store.py) to UniMed
+
+[x] (2026-12-17) Prepared complete UniMed Facebook Page setup kit (UniMed_Facebook_Page_Details.md); Facebook page creation blocked by account rate limit
+
+[x] (2026-12-17) Generated UniMed Facebook brand assets (profile logo & cover banner) and checked existing managed Facebook Pages
+
+[x] (2026-12-17) Upgraded UniMed responsive layout for mobile/tablet/PC, disabled Demo OTP (enforced real Gmail SMTP OTP on localhost & Vercel), and prepared Vercel redeploy
+
+[x] (2026-12-23) Built UniMed Bangla/Banglish Facebook AI Order Automation Bot & Admin Dashboard (fb-order-bot) and passed all 5 smoke tests
+
+[x] (2026-12-23) Configured UniMed Facebook Page, Meta App (UniMed Bot), Gemini + Meta LIVE keys in .env, and saved full backup to D:\Lab AR\Fb Bot
+
+------------------------------------------------------------------------
+PENDING / FUTURE TASKS ([ ])
+------------------------------------------------------------------------
+[ ] Deploy UniMed live to Vercel production (approve Vercel MCP prompt or connect GitHub/Vercel CLI)
+[ ] Run full interactive browser UI check across all tabs and forms
+[ ] Optional: Connect persistent cloud database (Supabase / Neon Postgres) for Vercel production storage
+[ ] Optional: Enforce university email domain validation (e.g., @du.ac.bd, @buet.ac.bd) during OTP sign-in
+
+------------------------------------------------------------------------
+HOW AUTO-UPDATE WORKS
+------------------------------------------------------------------------
+1. Workspace rule (c:\Users\Elitebook\Documents\GEMINI.md) automatically instructs
+   the AI assistant to update this checklist and sync D:\Lab AR\UniMed after any
+   future UniMed task or edit.
+2. You can also run from terminal anytime:
+   python "c:\Users\Elitebook\Documents\UniMed\sync_checklist.py" --done "Your completed task"
+   python "c:\Users\Elitebook\Documents\UniMed\sync_checklist.py" --todo "Your planned task"
+   python "c:\Users\Elitebook\Documents\UniMed\sync_checklist.py" --sync
+========================================================================
